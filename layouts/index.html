@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $h := .Params.hero }}
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>{{ $h.title }}</h1>
+    <p>{{ $h.text }}</p>
+    <a class="btn main" href="{{ $h.primary.url | relLangURL }}">{{ $h.primary.label }}</a><a class="btn ghost" href="{{ $h.secondary.url | relLangURL }}">{{ $h.secondary.label }}</a>
+  </div>
+  <img class="hero-seasons" src="{{ "img/seasons.svg" | relURL }}" alt="{{ $h.image_alt }}" width="420" height="440">
+</div></section>
+
+{{ with .Content }}<section class="sec"><div class="wrap narrow"><div class="prose">{{ . }}</div></div></section>{{ end }}
+
+<section class="sec{{ if .Content }} alt{{ end }}"><div class="wrap">
+  <h2>{{ .Params.actions.title }}</h2>
+  <p class="lead">{{ .Params.actions.intro }}</p>
+  <div class="cards">{{ range first 5 (where site.RegularPages "Section" "actions").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div>
+  <p><a class="btn green" href="{{ "actions/" | relLangURL }}">{{ .Params.actions.button }}</a></p>
+</div></section>
+
+<section class="sec{{ if not .Content }} alt{{ end }}"><div class="wrap">
+  <h2>{{ .Params.events.title }}</h2>
+  <p class="lead">{{ .Params.events.intro }}</p>
+  {{ $evs := where site.RegularPages "Section" "evenements" }}
+  {{ range first 5 $evs.ByDate.Reverse }}{{ partial "event-row.html" . }}{{ end }}</ul>
+  <p><a class="btn green" href="{{ "evenements/" | relLangURL }}">{{ .Params.events.button }}</a></p>
+</div></section>
+
+<section class="join"><div class="wrap">
+  <div><h2>{{ .Params.join.title }}</h2><p>{{ .Params.join.text }}</p></div>
+  <a class="btn main" href="{{ .Params.join.button.url | relLangURL }}">{{ .Params.join.button.label }}</a>
+</div></section>
+{{ end }}

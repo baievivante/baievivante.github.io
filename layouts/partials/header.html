@@ -1,0 +1,18 @@
+{{ $cur := . }}
+<header class="top"><div class="wrap">
+<nav aria-label="Navigation principale">
+  <a class="brand" href="{{ "./" | relURL }}"><img src="{{ "img/logo.jpg" | relURL }}" alt="" width="52" height="52"><span>{{ site.Title }}<small>{{ site.Params.tagline }}</small></span></a>
+  <ul class="menu">
+  {{ range site.Menus.main }}
+    <li{{ if .HasChildren }} class="has-sub"{{ end }}>
+      <a href="{{ .URL }}"{{ if or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ if .HasChildren }}<ul class="sub">{{ range .Children }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}</ul>{{ end }}
+    </li>
+  {{ end }}
+  </ul>
+  <div class="nav-tools">
+    <a class="admin-link" href="{{ "admin/" | relURL }}" title="Administration du site" aria-label="Administration du site"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+    <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Mode sombre"><span class="knob"></span></button>
+  </div>
+</nav>
+</div></header>
